@@ -15,7 +15,7 @@ os
 
 Define Setup_Output_File 1 paramlist
 Set datadir "$TRACE_DIR/$RUN_STEM.$EYE_CAMERA_INDEX"
-Insure_Public_Directory $datadir
+Ensure_Public_Directory $datadir
 # Have we done this already?  If so, exit this and the macro above
 Set out_file "$datadir/d.$EYE_ANALYSIS_SIZE.$1.asc"
 advise "checking existence of $out_file"

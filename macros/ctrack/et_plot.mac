@@ -1,15 +1,15 @@
-Define Insure_Var_Name 1 stem
-Tell_If "Insure_Var_Name $1"
+Define Ensure_Var_Name 1 stem
+Tell_If "Ensure_Var_Name $1"
 Tell_If "Set ${1}_name ${1}1"
 If !var_exists('${1}_name') "Set ${1}_name ${1}1"
 .
 
-Insure_Var_Name lm_thr
-Insure_Var_Name um_thr
-Insure_Var_Name lpa_thr
-Insure_Var_Name upa_thr
-Insure_Var_Name lca_thr
-Insure_Var_Name uca_thr
+Ensure_Var_Name lm_thr
+Ensure_Var_Name um_thr
+Ensure_Var_Name lpa_thr
+Ensure_Var_Name upa_thr
+Ensure_Var_Name lca_thr
+Ensure_Var_Name uca_thr
 
 # default values set here but also set in cmon.mac !?  BUG
 

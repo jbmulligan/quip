@@ -559,6 +559,7 @@ extern void update_class_summary(Trial_Class *tc_p,Sequence_Datum *qd_p);
 
 /* exp.c */
 
+extern void null_mod(QSP_ARG_DECL Trial_Class *);
 extern void _print_expt_info( QSP_ARG_DECL  Experiment *exp_p );
 #define print_expt_info( exp_p ) _print_expt_info( QSP_ARG  exp_p )
 

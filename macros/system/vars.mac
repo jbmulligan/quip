@@ -1,7 +1,7 @@
 
 Start_File vars.mac
 
-Define Insure_Var 1 name
+Define Ensure_Var 1 name
 If !var_exists($1) "Set $1 0"
 .
 

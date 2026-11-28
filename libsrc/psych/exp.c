@@ -19,7 +19,6 @@
 /* local prototypes */
 
 static void null_init(void);
-static void null_mod(QSP_ARG_DECL Trial_Class *);
 
 Response_Word response_words[N_RESPONSES];	// a global
 
@@ -28,7 +27,9 @@ static void null_init(void)
 	NADVISE("null_init...");
 }
 
-static void null_mod(QSP_ARG_DECL Trial_Class * tc_p){}
+void null_mod(QSP_ARG_DECL Trial_Class * tc_p){
+	warn("No modification function has been defined!?");
+}
 
 static void set_rsp_word(Response_Index idx, const char *s)
 {
@@ -324,6 +325,10 @@ void _init_experiment( QSP_ARG_DECL  Experiment *exp_p )
 	exp_p->expt_mod_func			= null_mod;
 
 	exp_p->expt_qdt_p			= new_sequential_data_tbl();
+fprintf(stderr,"init_experiment: mod_func = 0x%lx\n",
+EXPT_MOD_FUNC(exp_p));
+fprintf(stderr,"init_experiment: null_mod = 0x%lx\n",
+null_mod);
 }
 
 void _add_class_to_expt( QSP_ARG_DECL  Experiment *exp_p, Trial_Class *tc_p )

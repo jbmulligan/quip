@@ -18,8 +18,6 @@
 
 /* local prototypes */
 
-static void null_mod(QSP_ARG_DECL Trial_Class *);
-
 int exp_flags=0;
 
 Experiment expt1;	// a singleton
@@ -30,9 +28,7 @@ Experiment expt1;	// a singleton
 const char *response_choices[N_RESPONSES];
 static int exp_inited=0;
 
-static void null_mod(QSP_ARG_DECL Trial_Class * tc_p){}
-
-static COMMAND_FUNC( modify )
+static COMMAND_FUNC( do_modify )
 {
 	Trial_Class *tc_p;
 
@@ -40,8 +36,11 @@ static COMMAND_FUNC( modify )
 	if( tc_p == NULL ) return;
 
 	// BUG?  perhaps modrt should be a class member?
-	if( EXPT_MOD_FUNC(&expt1)==null_mod ) error1("Modify function must be defined by user");
+	if( EXPT_MOD_FUNC(&expt1) == null_mod )
+		error1("Modify function must be defined by user");
 
+fprintf(stderr,"null_mod = 0x%lx\n",(u_long)null_mod);
+fprintf(stderr,"EXPT_MOD_FUNC = 0x%lx\n",(u_long)EXPT_MOD_FUNC(&expt1));
 	(* EXPT_MOD_FUNC(&expt1) )(QSP_ARG tc_p);
 }
 
@@ -373,7 +372,7 @@ static COMMAND_FUNC( do_import_xvals )
 MENU_BEGIN(experiment)
 ADD_CMD( info,		do_expt_info,	report information about the experiment )
 ADD_CMD( classes,	do_class_menu,	stimulus class submenu )
-ADD_CMD( modify,	modify,		modify class parameters )
+ADD_CMD( modify,	do_modify,	modify class parameters )
 ADD_CMD( parameters,	do_exp_param_menu,		modify experiment parameters )
 ADD_CMD( test,		do_test_stim,	test a condition )
 ADD_CMD( use_keyboard,	do_use_kb,	enable/disable use of keyboard for responses )

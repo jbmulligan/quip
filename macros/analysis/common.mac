@@ -5,9 +5,9 @@ Start_File common.mac
 
 Define Do_Ascii 2 object filestem
 Tell_If "Do_Ascii $1 $2"
-Insure_Directory ascii
+Ensure_Directory ascii
 Set adir ascii/$RUN_STEM.$EYE_CAMERA_INDEX
-Insure_Directory $adir
+Ensure_Directory $adir
 Set dafn $adir/$2
 Tell_If "writing object $1 to ascii file $dafn"
 Put_Ascii $1 $dafn
@@ -19,10 +19,10 @@ If $asciidump "Do_Ascii $1 $2"
 
 Define Save_Correlogram 2 object filename
 #advise "Save_Correlogram $1 $2"
-Insure_Directory $DATA_DIR/correlograms
-Insure_Directory $DATA_DIR/correlograms/$RUN_STEM
+Ensure_Directory $DATA_DIR/correlograms
+Ensure_Directory $DATA_DIR/correlograms/$RUN_STEM
 Set cdir $DATA_DIR/correlograms/$RUN_STEM/$RUN_STEM.$EYE_CAMERA_INDEX
-Insure_Directory $cdir
+Ensure_Directory $cdir
 Put_Ascii $1 $cdir/$2
 #advise "Save_Correlogram DONE"
 .

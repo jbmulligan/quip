@@ -463,7 +463,6 @@ view xsync $1 quit
 .
 
 Define Select_Plotter 1 plotter_name
-advise "Select_Plotter $1"
 # Should selecting a plotter bring it to the front???
 view show "$1" quit		# raise viewer
 Set recall 0

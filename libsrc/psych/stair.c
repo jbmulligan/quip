@@ -708,6 +708,8 @@ void _init_trial_block( QSP_ARG_DECL  Experiment *exp_p )
 	uint32_t *order;
 	Staircase **trl_tbl, **stair_tbl;
 
+advise("init_trial_block BEGIN");
+
 	reset_experiment(exp_p);
 
 	if( init_trial_tbl(exp_p) < 0 ){
@@ -754,6 +756,7 @@ static void stair_trials(QSP_ARG_DECL  Experiment *exp_p)
 
 	n_trials_remaining = EXPT_N_TOTAL_TRIALS(exp_p);
 
+fprintf(stderr,"stair_trials: n_trials_remaining = %d\n",n_trials_remaining);
 	while( (! IS_ABORTING(exp_p) ) && n_trials_remaining > 0 ) {
 		Staircase *st_p;
 

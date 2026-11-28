@@ -89,7 +89,7 @@ Set_Toggle master_camera_panel Live no
 Update_Viewer
 .
 
-Define Insure_Image 1 name
+Define Ensure_Image 1 name
 If !obj_exists('$1') "Dup_Float $1 rgb{1}"
 .
 

@@ -7,7 +7,7 @@ Start_File files.mac
 
 # for unix, Create_Dir is defined to use a system cmd...
 
-Define Insure_Directory 1 name
+Define Ensure_Directory 1 name
 If "!file_exists('$1')"
   "advise 'creating subdirectory \"$1\"' Mkdir '$1'"
 #  Then "advise 'creating subdirectory \"$1\"' Mkdir '$1'"
@@ -16,9 +16,9 @@ If "!file_exists('$1')"
   "warn 'Couldn\\\\'t create subdirectory \"$1\"'"
 .
 
-# Insure_Public_Directory does a chmod 777...
+# Ensure_Public_Directory does a chmod 777...
 
-Define Insure_Public_Directory 1 name
+Define Ensure_Public_Directory 1 name
 If "!file_exists('$1')"
   "advise 'creating subdirectory \"$1\"' Mkdir '$1' Chmod 777 '$1'"
 If "!file_exists('$1')"

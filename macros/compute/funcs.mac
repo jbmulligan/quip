@@ -829,12 +829,12 @@ Define GPU_Find_Max_Pixel 1 input
 #data precision $1 prec quit
 #Scalar fmp_extval 1 $prec
 #Scalar fmp_n_times 1 int
-Insure_FMP_Objects
+Ensure_FMP_Objects
 Max_Times fmp_indices $1 fmp_extval fmp_n_times
 .
 
 Define Find_Max_Pixel 1 input
-Insure_FMP_Objects $1
+Ensure_FMP_Objects $1
 # find location of the maximum
 Max_Times fmp_indices $1 fmp_extval fmp_n_times
 Assign mxv value(fmp_extval)
@@ -871,14 +871,14 @@ Delete_Image fmp_n_times
 .
 
 
-Define Insure_FMP_Objects 1 input
+Define Ensure_FMP_Objects 1 input
 If obj_exists(fmp_extval)&&strcmp(precision('$1'),precision(fmp_extval)) Delete_FMP_Objects
 If obj_exists(fmp_indices)&&ncols(fmp_indices)<nelts('$1') Delete_FMP_Objects
 If !obj_exists(fmp_indices) "Init_FMP_Objects $1"
 .
 
 Define Find_Min_Pixel 1 input
-Insure_FMP_Objects $1
+Ensure_FMP_Objects $1
 # find location of the minimum
 Min_Times fmp_indices $1 fmp_extval fmp_n_times
 Assign mnv value(fmp_extval)

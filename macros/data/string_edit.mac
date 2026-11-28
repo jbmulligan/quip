@@ -3,7 +3,7 @@ Start_File string_edit.mac
 # used to change spaces to underscores, for example...
 
 Define Subst_Var 3 varname orig_char subst_char 
-Insure_String_Obj tmpstring $$1
+Ensure_String_Obj tmpstring $$1
 
 expressions
   read -
@@ -14,7 +14,7 @@ expressions
 Get_String $1 tmpstring
 .
 
-Define Insure_String_Obj 2 obj_name string
+Define Ensure_String_Obj 2 obj_name string
 # make sure the current data area is CPU...
 # bug broken if string contains a quote???
 If !obj_exists('$1') "Vector $1 1 strlen('$2')+1 string expressions export $1 quit"

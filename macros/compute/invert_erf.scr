@@ -19,19 +19,20 @@ Set min_slope 0.000001
 Set n_refresh 5000
 
 Set n_tbl 10000
+Ensure_Directory $HOME/.data_dir
 Set outfile $HOME/.data_dir/erf_inv.$n_tbl.asc
 Set x_lim 3	# erf(3) = 0.9999779
 
 < $macro_dir/view/plotsupp.mac
 If $showing "New_Plotter p1 400 300 Zero_Margins"
-If $showing "Posn_Viewer p1 3000 200"
+Set x0 0	# was 3000 - dual monitor setup?
+If $showing "Posn_Window p1 $x0 200"
 
 If $showing "New_Plotter p2 300 400 Zero_Margins"
-#If $showing "Posn_Viewer p2 400 0"
-If $showing "Posn_Viewer p2 3400 200"
+If $showing "Posn_Window p2 $x0+400 200"
+
 If $showing "New_Plotter p3 300 300 Zero_Margins"
-#If $showing "Posn_Viewer p3 700 0"
-If $showing "Posn_Viewer p3 3700 200"
+If $showing "Posn_Window p3 $x0+700 200"
 If $showing "advise 'type ^D when plotters are up'"
 If $showing "Pause"
 
@@ -174,7 +175,6 @@ YPlot yi
 
 Define Invert1 0
 Set n_iter 0
-#do
 Assign max_iterations 5000
 repeat $max_iterations	# how did we come up with this number?
   # yi is our guess of the inverse

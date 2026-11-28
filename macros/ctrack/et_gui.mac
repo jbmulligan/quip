@@ -139,8 +139,8 @@ echo "Set $1 $$1"
 # BUG allow to be named, or compute name for SUB
 
 Define SaveParams 0
-Insure_Directory $SUBJECT_DIR
-Insure_Directory $SUBJECT_DIR/$subject
+Ensure_Directory $SUBJECT_DIR
+Ensure_Directory $SUBJECT_DIR/$subject
 Set subject_param_file $SUBJECT_DIR/$subject/subject_params.scr
 output_file $subject_param_file
 Set cam_num 1
@@ -273,8 +273,8 @@ Define Init_Subject_List 0
 # with a subdirectory for each subject
 # BUG should have somewhere specific to store subject data...
 Set subject_dir subjects
-Insure_Directory $subject_dir
-Insure_Directory $subject_dir/New_subject
+Ensure_Directory $subject_dir
+Ensure_Directory $subject_dir/New_subject
 os
   pipes
     open p r "ls $subject_dir | wc -l"
@@ -520,7 +520,7 @@ If file_exists('$subject_dir/$new_subject')
   'ExistingSubject $new_subject exit_macro'
 # If the name is already in use then we should print a message
 # and stay on this screen
-Insure_Directory $subject_dir/$new_subject
+Ensure_Directory $subject_dir/$new_subject
 # BUG we would like the new subject to appear on the chooser...
 Panel_Off new_subject_panel
 Panel_On master_panel

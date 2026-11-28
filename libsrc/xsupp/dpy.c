@@ -770,7 +770,12 @@ void window_sys_init(SINGLE_QSP_ARG_DECL)
 	// There is a problem here, because we can't turn on the debugging
 	// flag if there is a failure right away!?
 	xdebug = add_debug_module("xsupp");
+
+	/*
+	advise("Enabling debugging messages for X support.")
+	advise("Comment out in xsupp/dpy.c if not needed.")
 	debug |= xdebug;  // turn on debugging (comment out when not needed)
+	*/
 
 #endif /* QUIP_DEBUG */
 

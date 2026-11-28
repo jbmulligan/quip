@@ -425,10 +425,10 @@ do
 
   #Set dirname "$output_data_prefix/$RUN_STEM"
   Set dirname "$output_data_prefix"
-  Insure_Directory $dirname
+  Ensure_Directory $dirname
   #Set dirname "$output_data_prefix/$RUN_STEM/subsamp.$h"
   Set dirname "$output_data_prefix/subsamp.$h"
-  Insure_Directory $dirname
+  Ensure_Directory $dirname
   Set output_data_directory $dirname
 
   Hips_Write_Directory $output_data_directory
