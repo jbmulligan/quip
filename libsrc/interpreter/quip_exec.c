@@ -36,14 +36,6 @@ static void stash_menu_commands(QSP_ARG_DECL  Menu *mp)
 #endif /* HAVE_HISTORY */
 #endif /* ! MAC */
 
-static void perform_callbacks(SINGLE_QSP_ARG_DECL)
-{
-	assert( QS_CALLBACK_LIST(THIS_QSP) != NULL );
-
-	reset_return_strings();
-	call_funcs_from_list(QS_CALLBACK_LIST(THIS_QSP) );
-}
-
 void qs_do_cmd( Query_Stack *qsp )
 {
 	const char *cmd;
@@ -110,9 +102,6 @@ void qs_do_cmd( Query_Stack *qsp )
 	}
 	(*(cp->cmd_action))(SINGLE_QSP_ARG);
 
-	if( IS_PROCESSING_CALLBACKS(THIS_QSP) ){
-		perform_callbacks(SINGLE_QSP_ARG);
-	}
 	// test IS_HALTING(qsp) here???
 }
 

@@ -243,7 +243,8 @@ struct query_stack {
 #define QS_HALTING		2048	// 0x800
 #define QS_HISTORY		4096	// 0x1000
 #define QS_CHEWING		8192	// 0x2000
-#define QS_PROCESSING_CALLBACKS	0x004000
+// This didn't seem to be used, so some code was deleted
+//#define QS_PROCESSING_CALLBACKS	0x004000
 #define QS_SILENT		0x008000
 #define QS_SILENCE_CHECKED	0x010000
 #define QS_TIME_FMT_UTC		0x020000
@@ -261,7 +262,6 @@ struct query_stack {
 
 #define IS_CHEWING(qsp)		(QS_FLAGS(qsp) & QS_CHEWING)
 #define IS_HALTING(qsp)		(QS_FLAGS(qsp) & QS_HALTING)
-#define IS_PROCESSING_CALLBACKS(qsp)		(QS_FLAGS(qsp) & QS_PROCESSING_CALLBACKS)
 #define IS_TRACKING_HISTORY(qsp)	(QS_FLAGS(qsp) & QS_HISTORY)
 #define IS_EXITING(qsp)		(QS_FLAGS(qsp) & QS_EXITING)
 #define IS_STILL_TRYING(qsp)	(QS_FLAGS(qsp) & QS_STILL_TRYING)
@@ -438,8 +438,6 @@ struct query_stack {
 #define INC_QS_N_WARNINGS(qsp)	SET_QS_N_WARNINGS(qsp,QS_N_WARNINGS(qsp)+1)
 #define DEC_QS_N_WARNINGS(qsp)	SET_QS_N_WARNINGS(qsp,QS_N_WARNINGS(qsp)-1)
 
-#define QS_CALLBACK_LIST(qsp)		(qsp)->qs_callback_lp
-#define SET_QS_CALLBACK_LIST(qsp,lp)	(qsp)->qs_callback_lp = lp
 #define QS_EVENT_LIST(qsp)		(qsp)->qs_event_lp
 #define SET_QS_EVENT_LIST(qsp,lp)	(qsp)->qs_event_lp = lp
 

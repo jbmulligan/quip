@@ -769,8 +769,6 @@ void _dataobj_init(SINGLE_QSP_ARG_DECL)		// initiliaze the module
 	curr_ap = ram_area_p;
 	assert(curr_ap!=NULL);
 
-	init_tmp_dps();
-
 	set_del_method(dobj_itp,(void (*)(QSP_ARG_DECL  Item *))_delvec);
 
 	init_dfuncs(SINGLE_QSP_ARG);

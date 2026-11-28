@@ -2689,7 +2689,6 @@ void init_query_stack(Query_Stack *qsp)
 			| QS_LOOKAHEAD_ENABLED
 			| QS_STRIPPING_QUOTES
 			| QS_COMPLETING
-			/* | QS_PROCESSING_CALLBACKS */	// set only when a function is queued
 			);
 
 	SET_QS_QRY_STACK(qsp,new_stack());
@@ -2721,7 +2720,6 @@ void init_query_stack(Query_Stack *qsp)
 	SET_QS_SCALAR_PARSER_CALL_DEPTH(qsp,-1);
 
 	SET_QS_CHEW_LIST(qsp, NULL);
-	SET_QS_CALLBACK_LIST(qsp, NULL);
 
 	SET_QS_INT_VAR_FMT_STACK(qsp,NULL);
 	SET_QS_FLT_VAR_FMT(qsp,"%g");
@@ -3795,25 +3793,6 @@ void rls_str(const char *s)
 	givbuf((void *)s);
 }
 
-#ifdef FOOBAR
-
-/* Do we not need these? */
-
-void callbacks_on(SINGLE_QSP_ARG_DECL)
-{
-	if( IS_PROCESSING_CALLBACKS(THIS_QSP) )
-		warn("callbacks_on:  callbacks are already being processed");
-	SET_QS_FLAG_BITS(THIS_QSP,QS_PROCESSING_CALLBACKS);
-}
-
-void callbacks_off(SINGLE_QSP_ARG_DECL)
-{
-	if( ! IS_PROCESSING_CALLBACKS(THIS_QSP) )
-		warn("callbacks_off:  callbacks are already being inhibited");
-	CLEAR_QS_FLAG_BITS(THIS_QSP,QS_PROCESSING_CALLBACKS);
-}
-#endif /* FOOBAR */
-
 static void add_func_to_list(List *lp,void (*func)(SINGLE_QSP_ARG_DECL) )
 {
 	Node *np;
@@ -3860,18 +3839,6 @@ int _rem_event_func(QSP_ARG_DECL  void (*func)(SINGLE_QSP_ARG_DECL) )
 	} else {
 		return(-1);
 	}
-}
-
-void add_cmd_callback(QSP_ARG_DECL  void (*func)(SINGLE_QSP_ARG_DECL) )
-{
-	if( QS_CALLBACK_LIST(THIS_QSP) == NULL ){
-		SET_QS_CALLBACK_LIST(THIS_QSP, new_list() );
-	}
-
-	add_func_to_list(QS_CALLBACK_LIST(THIS_QSP), func);
-
-	// Make sure the flag is set
-	SET_QS_FLAG_BITS(THIS_QSP,QS_PROCESSING_CALLBACKS);
 }
 
 static void show_margs(QSP_ARG_DECL  Macro *mp)

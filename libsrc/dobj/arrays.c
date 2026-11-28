@@ -30,13 +30,6 @@ static index_t base_index=0;
 static List *free_tmpobj_lp=NULL;
 static List *used_tmpobj_lp=NULL;
 
-void _init_tmp_dps(SINGLE_QSP_ARG_DECL)
-{
-	/* this doesn't work, because it gets called too often??? */
-
-	add_cmd_callback( QSP_ARG  _unlock_all_tmp_objs );
-}
-
 void _list_temp_dps(QSP_ARG_DECL  FILE *fp)
 {
 	Node *np;
@@ -331,6 +324,12 @@ printf("locking temp object %s\n",OBJ_NAME(newdp));
  * Actually, no harm is done if another process skips over an object that
  * is being unlocked, but when an object is locked (where?), then THAT has
  * to be thread-safe!!  BUG
+ *
+ * 11/28/2026: I just deleted the command callback mechanism, without knowing
+ * that it was used here.  Given the comments above, it seems best to simply
+ * give up trying to do this automatically.  Instead, we should provide a
+ * command to release temporary objects that can be inserted in scripts when
+ * needed.
  */
 
 void _unlock_all_tmp_objs(SINGLE_QSP_ARG_DECL)
