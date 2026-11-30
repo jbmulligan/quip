@@ -8,6 +8,7 @@
  * */
 
 #include "quip_config.h"
+#include "quip_prot.h"	// QSP_ARG etc
 
 #ifdef HAVE_OPENGL
 #ifdef HAVE_LIBUSB
@@ -354,10 +355,10 @@ fprintf(stderr,"nvstusb_set_eye, eye = %d\n",eye);
 
 /* perform swap and toggle eyes hopefully with correct timing */
 void
-nvstusb_swap(
+nvstusb_swap(	QSP_ARG_DECL
 		struct nvstusb_context *ctx,
 		nvstusb_eye eye,
-		void (*swapfunc)()
+		void (*swapfunc)(SINGLE_QSP_ARG_DECL)
 		) {
 	assert(ctx != 0);
 	assert(ctx->device != 0);
@@ -371,7 +372,7 @@ nvstusb_swap(
 		{
 		  /* Swap buffers */
 		  if(swapfunc) {
-		    swapfunc();
+		    swapfunc(SINGLE_QSP_ARG);
 		  }
 
 		  /* Sw Vsync method: read from front buffer.
@@ -408,7 +409,7 @@ nvstusb_swap(
 
 		  /* Swap buffers */
 		  if(swapfunc) {
-		    swapfunc();
+		    swapfunc(SINGLE_QSP_ARG);
 		  }
 		}
 		break;
@@ -418,7 +419,7 @@ nvstusb_swap(
 
 		  /* Swap buffers */
 		  if(swapfunc) {
-		    swapfunc();
+		    swapfunc(SINGLE_QSP_ARG);
 		  }
 
 		  /* Change eye */
@@ -443,7 +444,7 @@ nvstusb_swap(
 
 		  /* Swap buffers */
 		  if(swapfunc) {
-		    swapfunc();
+		    swapfunc(SINGLE_QSP_ARG);
 		  }
 
 		  /* Change eye */
@@ -582,7 +583,7 @@ static void * nvstusb_stereo_thread(void * in_pv_arg)
 	/* Loop until stop */
 	while (ctx->b_thread_running) {
 		/* Send swap to usb controler */
-		nvstusb_swap(ctx, nvstusb_quad, NULL /*f_swap*/);
+		nvstusb_swap(QSP_ARG  ctx, nvstusb_quad, NULL /*f_swap*/);
 
 		/* Read status from usb controler */
 		struct nvstusb_keys k;

@@ -8,6 +8,8 @@
 #ifndef __NVSTUSB_NVSTUSB_H__
 #define __NVSTUSB_NVSTUSB_H__
 
+#include "quip_prot.h"
+
 struct nvstusb_context;
 
 // jbm changed to typedef
@@ -26,7 +28,7 @@ struct nvstusb_keys {
 extern struct nvstusb_context *nvstusb_init(void);
 extern void nvstusb_deinit(struct nvstusb_context *ctx);
 extern void nvstusb_set_rate(struct nvstusb_context *ctx, float rate);
-extern void nvstusb_swap(struct nvstusb_context *ctx, /*enum*/ nvstusb_eye eye, void (*swapfunc)());
+extern void nvstusb_swap(QSP_ARG_DECL  struct nvstusb_context *ctx, /*enum*/ nvstusb_eye eye, void (*swapfunc)(SINGLE_QSP_ARG_DECL));
 extern void nvstusb_get_keys(struct nvstusb_context *ctx, struct nvstusb_keys *keys);
 extern void nvstusb_invert_eyes(struct nvstusb_context *ctx);
 extern void nvstusb_start_stereo_thread(struct nvstusb_context *ctx);
