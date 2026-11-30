@@ -325,10 +325,6 @@ void _init_experiment( QSP_ARG_DECL  Experiment *exp_p )
 	exp_p->expt_mod_func			= null_mod;
 
 	exp_p->expt_qdt_p			= new_sequential_data_tbl();
-fprintf(stderr,"init_experiment: mod_func = 0x%lx\n",
-EXPT_MOD_FUNC(exp_p));
-fprintf(stderr,"init_experiment: null_mod = 0x%lx\n",
-null_mod);
 }
 
 void _add_class_to_expt( QSP_ARG_DECL  Experiment *exp_p, Trial_Class *tc_p )
