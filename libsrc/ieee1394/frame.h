@@ -16,9 +16,6 @@
 #include <libdv/dv_types.h>
 #endif
 
-// Where did we used to get bool from???
-typedef int bool;
-
 #include "dv_globals.h"
 
 #define FRAME_MAX_WIDTH 720

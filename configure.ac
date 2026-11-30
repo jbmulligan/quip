@@ -562,6 +562,8 @@ fi
 #  AC_CHECK_FILE([/sw/lib/ffmpeg-2.0/lib],[LDFLAGS="$LDFLAGS -L/sw/lib/ffmpeg-2.0/lib"])
 #fi
 
+AC_CHECK_FILE([/opt/homebrew/opt/ffmpeg/lib],[LDFLAGS="$LDFLAGS -L/opt/homebrew/opt/ffmpeg/lib"])
+
 # hack for Silverhawk???
 AC_CHECK_FILE([/opt/brew/opt/mesa/lib],[LDFLAGS="$LDFLAGS -L/opt/brew/opt/mesa/lib"])
 AC_CHECK_FILE([/opt/homebrew/opt/mesa/lib],[LDFLAGS="$LDFLAGS -L/opt/homebrew/opt/mesa/lib"])
@@ -575,7 +577,10 @@ AC_CHECK_FILE([/usr/local/include],[CPPFLAGS="$CPPFLAGS -I/usr/local/include"])
 #AC_CHECK_FILE([/sw/lib/ffmpeg-1.2/include],[CPPFLAGS="$CPPFLAGS -I/sw/lib/ffmpeg-1.2/include"])
 
 # ffmpeg headers may be installed under /usr/include OR /usr/include/ffmpeg...
+# OR /opt/brew OR /opt/homebrew !?!?
 AC_CHECK_FILE([/usr/include/ffmpeg],[CPPFLAGS="$CPPFLAGS -I/usr/include/ffmpeg"])
+# ffmpeg 9.1
+AC_CHECK_FILE([/opt/homebrew/opt/ffmpeg/include],[CPPFLAGS="$CPPFLAGS -I/opt/homebrew/opt/ffmpeg/include"])
 # OR - /opt/brew!?
 AC_CHECK_FILE([/opt/brew/include/ffmpeg],[CPPFLAGS="$CPPFLAGS -I/opt/brew/include/ffmpeg"])
 AC_CHECK_FILE([/opt/homebrew/include/ffmpeg],[CPPFLAGS="$CPPFLAGS -I/opt/homebrew/include/ffmpeg"])

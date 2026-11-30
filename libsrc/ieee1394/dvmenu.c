@@ -378,6 +378,12 @@ advise("reader is not active...");
 	}
 
 	DoneWithFrame(frmp);
+
+	if( incomplete_frames > 0 ){
+		snprintf(ERROR_STRING,LLEN,"%d incomplete frames!?",
+			incomplete_frames);
+		NWARN(ERROR_STRING);
+	}
 }
 
 static void set_defaults(void)
